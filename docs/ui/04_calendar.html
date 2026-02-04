@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FitGotchi - 캘린더</title>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --background: #1a1a2e;
+      --surface: #16213e;
+      --border: #0f3460;
+      --primary: #00ff88;
+      --secondary: #ff6b6b;
+      --accent: #4ecdc4;
+    }
+
+    body {
+      font-family: 'Press Start 2P', monospace;
+      background: rgba(0,0,0,0.85);
+      color: #eee;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal {
+      background: var(--surface);
+      border: 4px solid var(--border);
+      box-shadow: 8px 8px 0 rgba(0,0,0,0.5);
+      padding: 16px;
+      width: 100%;
+      max-width: 360px;
+    }
+
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .nav-btn {
+      background: linear-gradient(180deg, var(--primary) 0%, #00cc6a 100%);
+      border: 4px solid #006633;
+      box-shadow: 2px 2px 0 #004422;
+      color: #003311;
+      font-family: inherit;
+      font-size: 12px;
+      padding: 8px 12px;
+      cursor: pointer;
+    }
+
+    .month-title {
+      color: var(--primary);
+      font-size: 14px;
+    }
+
+    .weekdays {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 4px;
+      margin-bottom: 8px;
+    }
+
+    .weekday {
+      text-align: center;
+      font-size: 8px;
+      padding: 4px;
+    }
+
+    .weekday.sun { color: #ff6b6b; }
+    .weekday.sat { color: #6b9bff; }
+    .weekday.default { color: #888; }
+
+    .calendar-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 4px;
+    }
+
+    .day {
+      aspect-ratio: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 8px;
+      border: 2px solid var(--border);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .day:hover {
+      transform: scale(1.1);
+    }
+
+    .day-empty {
+      background: transparent;
+      border-color: transparent;
+    }
+
+    .day-done {
+      background: var(--primary);
+      color: #003311;
+      border-color: #00cc6a;
+      box-shadow: inset 0 0 10px rgba(0,255,136,0.5);
+    }
+
+    .day-missed {
+      background: #333;
+      color: #666;
+      border-color: #444;
+    }
+
+    .day-today {
+      border-color: var(--secondary);
+      box-shadow: 0 0 10px var(--secondary);
+    }
+
+    .day-future {
+      color: #555;
+    }
+
+    .legend {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      margin-top: 16px;
+      font-size: 8px;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .legend-box {
+      width: 16px;
+      height: 16px;
+    }
+
+    .legend-done {
+      background: var(--primary);
+      border: 2px solid #00cc6a;
+    }
+
+    .legend-missed {
+      background: #333;
+      border: 2px solid #444;
+    }
+
+    .close-btn {
+      width: 100%;
+      margin-top: 16px;
+      padding: 12px;
+      background: linear-gradient(180deg, var(--accent) 0%, #3da39c 100%);
+      border: 4px solid #2a7a74;
+      box-shadow: 4px 4px 0 #1f5c58;
+      color: #1a4a47;
+      font-family: inherit;
+      font-size: 10px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="modal">
+    <div class="header">
+      <button class="nav-btn">&lt;</button>
+      <span class="month-title">2026.02</span>
+      <button class="nav-btn">&gt;</button>
+    </div>
+
+    <div class="weekdays">
+      <span class="weekday sun">일</span>
+      <span class="weekday default">월</span>
+      <span class="weekday default">화</span>
+      <span class="weekday default">수</span>
+      <span class="weekday default">목</span>
+      <span class="weekday default">금</span>
+      <span class="weekday sat">토</span>
+    </div>
+
+    <div class="calendar-grid">
+      <!-- 1주차 -->
+      <div class="day day-empty"></div>
+      <div class="day day-empty"></div>
+      <div class="day day-empty"></div>
+      <div class="day day-empty"></div>
+      <div class="day day-empty"></div>
+      <div class="day day-empty"></div>
+      <div class="day day-future">1</div>
+
+      <!-- 2주차 -->
+      <div class="day day-today">2</div>
+      <div class="day day-future">3</div>
+      <div class="day day-future">4</div>
+      <div class="day day-future">5</div>
+      <div class="day day-future">6</div>
+      <div class="day day-future">7</div>
+      <div class="day day-future">8</div>
+
+      <!-- 샘플 데이터 (1월) -->
+      <!-- 아래는 예시용 -->
+    </div>
+
+    <div class="legend">
+      <div class="legend-item">
+        <div class="legend-box legend-done"></div>
+        <span>운동함</span>
+      </div>
+      <div class="legend-item">
+        <div class="legend-box legend-missed"></div>
+        <span>쉬는날</span>
+      </div>
+    </div>
+
+    <button class="close-btn">닫기</button>
+  </div>
+</body>
+</html>

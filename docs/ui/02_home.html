@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FitGotchi - 홈</title>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --background: #1a1a2e;
+      --surface: #16213e;
+      --border: #0f3460;
+      --primary: #00ff88;
+      --secondary: #ff6b6b;
+      --accent: #4ecdc4;
+    }
+
+    body {
+      font-family: 'Press Start 2P', monospace;
+      background: var(--background);
+      color: #eee;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .evolution-badge {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--secondary);
+      color: #000;
+      padding: 8px 16px;
+      font-size: 10px;
+      animation: pulse 2s ease-in-out infinite;
+      z-index: 100;
+    }
+
+    .character-area {
+      flex: 6;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(to bottom, #1a1a2e, #16213e);
+      padding: 24px;
+    }
+
+    .character {
+      width: 160px;
+      height: 160px;
+      animation: breathe 3s ease-in-out infinite;
+    }
+
+    .char-name {
+      font-size: 10px;
+      color: var(--primary);
+      text-shadow: 0 0 10px var(--primary);
+      margin-top: 16px;
+    }
+
+    .char-gen {
+      font-size: 8px;
+      color: #666;
+      margin-top: 4px;
+    }
+
+    .shadow {
+      width: 80px;
+      height: 20px;
+      background: rgba(0,0,0,0.3);
+      border-radius: 50%;
+      margin-top: 16px;
+      filter: blur(4px);
+    }
+
+    .description {
+      font-size: 8px;
+      color: #666;
+      margin-top: 24px;
+    }
+
+    .stats {
+      display: flex;
+      gap: 16px;
+      margin-top: 16px;
+    }
+
+    .stat-box {
+      background: var(--surface);
+      border: 4px solid var(--border);
+      box-shadow: 4px 4px 0 rgba(0,0,0,0.5);
+      padding: 8px 12px;
+      font-size: 10px;
+    }
+
+    .stat-label { color: #888; }
+    .stat-value-primary { color: var(--primary); margin-left: 8px; }
+    .stat-value-accent { color: var(--accent); margin-left: 8px; }
+
+    .control-panel {
+      flex: 4;
+      background: var(--surface);
+      border-top: 4px solid var(--border);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 16px;
+    }
+
+    .pixel-btn {
+      width: 100%;
+      max-width: 320px;
+      margin: 0 auto;
+      padding: 16px;
+      border: 4px solid;
+      font-family: inherit;
+      font-size: 12px;
+      cursor: pointer;
+      text-transform: uppercase;
+    }
+
+    .pixel-btn-primary {
+      background: linear-gradient(180deg, var(--primary) 0%, #00cc6a 100%);
+      border-color: #006633;
+      box-shadow: 4px 4px 0 #004422;
+      color: #003311;
+    }
+
+    .pixel-btn-secondary {
+      background: linear-gradient(180deg, var(--accent) 0%, #3da39c 100%);
+      border-color: #2a7a74;
+      box-shadow: 4px 4px 0 #1f5c58;
+      color: #1a4a47;
+    }
+
+    @keyframes breathe {
+      0%, 100% { transform: scale(1) translateY(0); }
+      50% { transform: scale(1.02) translateY(-4px); }
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: translateX(-50%) scale(1); }
+      50% { transform: translateX(-50%) scale(1.1); }
+    }
+  </style>
+</head>
+<body>
+  <div class="evolution-badge">⚡ 진화 가능! ⚡</div>
+
+  <section class="character-area">
+    <div class="character">
+      <svg viewBox="0 0 32 32" width="160" height="160">
+        <!-- 아기핏 (2세대) -->
+        <ellipse fill="#90EE90" cx="16" cy="20" rx="10" ry="8"/>
+        <ellipse fill="#3CB371" cx="16" cy="26" rx="8" ry="3"/>
+        <circle fill="#90EE90" cx="16" cy="12" r="8"/>
+        <ellipse fill="#333" cx="13" cy="11" rx="2" ry="2.5"/>
+        <ellipse fill="#333" cx="19" cy="11" rx="2" ry="2.5"/>
+        <circle fill="#FFF" cx="12" cy="10" r="1"/>
+        <circle fill="#FFF" cx="18" cy="10" r="1"/>
+        <ellipse fill="#FFB6C1" cx="9" cy="14" rx="2" ry="1.5"/>
+        <ellipse fill="#FFB6C1" cx="23" cy="14" rx="2" ry="1.5"/>
+        <path d="M14 15 Q16 17 18 15" fill="none" stroke="#333" stroke-width="1"/>
+      </svg>
+    </div>
+
+    <p class="char-name">핏몽이</p>
+    <p class="char-gen">2세대</p>
+
+    <div class="shadow"></div>
+
+    <p class="description">귀여운 아기가 태어났어요! 운동을 시작해볼까요?</p>
+
+    <div class="stats">
+      <div class="stat-box">
+        <span class="stat-label">총 운동</span>
+        <span class="stat-value-primary">5회</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-label">진화까지</span>
+        <span class="stat-value-accent">1회</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="control-panel">
+    <button class="pixel-btn pixel-btn-primary">📝 기록하기</button>
+    <button class="pixel-btn pixel-btn-secondary">📅 달력 보기</button>
+  </section>
+</body>
+</html>

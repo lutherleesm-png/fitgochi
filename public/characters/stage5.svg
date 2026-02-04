@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="128" height="128">
+  <!-- 마스터핏 (5세대) - 최종 진화 -->
+  <style>
+    .body { fill: #9932CC; }
+    .body-shadow { fill: #8B008B; }
+    .eye { fill: #333; }
+    .eye-shine { fill: #FFF; }
+    .accessory { fill: #FFD700; }
+    .cape { fill: #FF4500; }
+    .aura { fill: #FFD700; opacity: 0.3; }
+  </style>
+  <!-- 오라 -->
+  <circle class="aura" cx="16" cy="16" r="15"/>
+  <!-- 망토 -->
+  <path class="cape" d="M6 14 Q4 20 8 28 L16 24 L24 28 Q28 20 26 14 Z"/>
+  <!-- 다리 -->
+  <rect class="body-shadow" x="10" y="25" width="5" height="6" rx="1"/>
+  <rect class="body-shadow" x="17" y="25" width="5" height="6" rx="1"/>
+  <!-- 몸통 -->
+  <rect class="body" x="8" y="14" width="16" height="12" rx="3"/>
+  <!-- 팔 -->
+  <ellipse class="body" cx="4" cy="17" rx="4" ry="6"/>
+  <ellipse class="body" cx="28" cy="17" rx="4" ry="6"/>
+  <!-- 머리 -->
+  <circle class="body" cx="16" cy="9" r="8"/>
+  <!-- 왕관 -->
+  <polygon class="accessory" points="10,3 12,6 14,2 16,6 18,2 20,6 22,3 22,7 10,7"/>
+  <!-- 눈 (카리스마) -->
+  <rect class="eye" x="11" y="7" width="4" height="3" rx="1"/>
+  <rect class="eye" x="17" y="7" width="4" height="3" rx="1"/>
+  <rect class="eye-shine" x="12" y="7" width="2" height="1"/>
+  <rect class="eye-shine" x="18" y="7" width="2" height="1"/>
+  <!-- 입 (미소) -->
+  <path d="M13 12 Q16 14 19 12" fill="none" stroke="#333" stroke-width="1.5"/>
+  <!-- 별 장식 -->
+  <polygon class="accessory" points="16,22 17,24 19,24 17.5,25.5 18,27.5 16,26 14,27.5 14.5,25.5 13,24 15,24"/>
+</svg>

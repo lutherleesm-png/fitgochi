@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FitGotchi - 캐릭터 생성</title>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --background: #1a1a2e;
+      --surface: #16213e;
+      --border: #0f3460;
+      --primary: #00ff88;
+      --secondary: #ff6b6b;
+      --accent: #4ecdc4;
+    }
+
+    body {
+      font-family: 'Press Start 2P', monospace;
+      background: var(--background);
+      color: #eee;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .container {
+      background: var(--surface);
+      border: 4px solid var(--border);
+      box-shadow: 8px 8px 0 rgba(0,0,0,0.5);
+      padding: 32px;
+      width: 100%;
+      max-width: 360px;
+      text-align: center;
+    }
+
+    h1 {
+      color: var(--primary);
+      font-size: 18px;
+      margin-bottom: 8px;
+      text-shadow: 0 0 10px var(--primary);
+    }
+
+    .subtitle {
+      font-size: 8px;
+      color: #888;
+      margin-bottom: 32px;
+    }
+
+    .character-preview {
+      width: 120px;
+      height: 120px;
+      margin: 0 auto 32px;
+      animation: breathe 3s ease-in-out infinite;
+    }
+
+    .character-preview img {
+      width: 100%;
+      height: 100%;
+    }
+
+    .shadow {
+      width: 60px;
+      height: 16px;
+      background: rgba(0,0,0,0.3);
+      border-radius: 50%;
+      margin: 0 auto 24px;
+      filter: blur(4px);
+    }
+
+    .char-name {
+      font-size: 10px;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+
+    .char-gen {
+      font-size: 8px;
+      color: #666;
+      margin-bottom: 24px;
+    }
+
+    label {
+      display: block;
+      font-size: 10px;
+      color: #888;
+      margin-bottom: 8px;
+      text-align: left;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px;
+      background: var(--surface);
+      border: 4px solid var(--border);
+      color: #eee;
+      font-family: inherit;
+      font-size: 12px;
+      margin-bottom: 8px;
+    }
+
+    input:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .random-btn {
+      font-size: 8px;
+      color: var(--accent);
+      background: none;
+      border: none;
+      cursor: pointer;
+      margin-bottom: 24px;
+    }
+
+    .pixel-btn {
+      width: 100%;
+      padding: 16px;
+      background: linear-gradient(180deg, var(--primary) 0%, #00cc6a 100%);
+      border: 4px solid #006633;
+      box-shadow: 4px 4px 0 #004422;
+      color: #003311;
+      font-family: inherit;
+      font-size: 12px;
+      cursor: pointer;
+      text-transform: uppercase;
+    }
+
+    .pixel-btn:hover {
+      transform: translate(2px, 2px);
+      box-shadow: 2px 2px 0 #004422;
+    }
+
+    @keyframes breathe {
+      0%, 100% { transform: scale(1) translateY(0); }
+      50% { transform: scale(1.02) translateY(-4px); }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>FitGotchi</h1>
+    <p class="subtitle">나만의 AI 운동 파트너를 만들어보세요!</p>
+
+    <div class="character-preview">
+      <svg viewBox="0 0 32 32" width="120" height="120">
+        <ellipse fill="#FFE4B5" cx="16" cy="18" rx="10" ry="12"/>
+        <path fill="#DEB887" d="M8 22 Q16 28 24 22 Q22 26 16 28 Q10 26 8 22"/>
+        <ellipse fill="#FFF8DC" cx="12" cy="12" rx="3" ry="4"/>
+        <circle fill="#98FB98" cx="20" cy="14" r="2"/>
+        <circle fill="#98FB98" cx="18" cy="20" r="1.5"/>
+        <circle fill="#98FB98" cx="12" cy="22" r="1"/>
+      </svg>
+    </div>
+
+    <p class="char-name">???</p>
+    <p class="char-gen">1세대</p>
+
+    <div class="shadow"></div>
+
+    <label>캐릭터 이름</label>
+    <input type="text" value="핏몽이" placeholder="이름을 입력하세요">
+    <button class="random-btn">🎲 랜덤 이름</button>
+
+    <button class="pixel-btn">시작하기!</button>
+  </div>
+</body>
+</html>

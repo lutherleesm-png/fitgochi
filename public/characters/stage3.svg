@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="128" height="128">
+  <!-- 소년핏 (3세대) - 성장 중인 캐릭터 -->
+  <style>
+    .body { fill: #32CD32; }
+    .body-shadow { fill: #228B22; }
+    .eye { fill: #333; }
+    .eye-shine { fill: #FFF; }
+    .cheek { fill: #FFB6C1; }
+    .accessory { fill: #FF6347; }
+  </style>
+  <!-- 다리 -->
+  <rect class="body-shadow" x="11" y="26" width="4" height="4" rx="1"/>
+  <rect class="body-shadow" x="17" y="26" width="4" height="4" rx="1"/>
+  <!-- 몸통 -->
+  <ellipse class="body" cx="16" cy="22" rx="8" ry="6"/>
+  <!-- 팔 -->
+  <ellipse class="body" cx="7" cy="20" rx="3" ry="4"/>
+  <ellipse class="body" cx="25" cy="20" rx="3" ry="4"/>
+  <!-- 머리 -->
+  <circle class="body" cx="16" cy="11" r="9"/>
+  <!-- 눈 -->
+  <ellipse class="eye" cx="13" cy="10" rx="2" ry="3"/>
+  <ellipse class="eye" cx="19" cy="10" rx="2" ry="3"/>
+  <circle class="eye-shine" cx="12" cy="9" r="1"/>
+  <circle class="eye-shine" cx="18" cy="9" r="1"/>
+  <!-- 볼 -->
+  <ellipse class="cheek" cx="8" cy="13" rx="2" ry="1.5"/>
+  <ellipse class="cheek" cx="24" cy="13" rx="2" ry="1.5"/>
+  <!-- 입 -->
+  <path d="M14 14 Q16 16 18 14" fill="none" stroke="#333" stroke-width="1"/>
+  <!-- 머리띠 -->
+  <rect class="accessory" x="7" y="5" width="18" height="2" rx="1"/>
+</svg>

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="128" height="128">
+  <!-- 알 (1세대) - 신비로운 알 -->
+  <style>
+    .egg { fill: #FFE4B5; }
+    .egg-shadow { fill: #DEB887; }
+    .egg-highlight { fill: #FFF8DC; }
+    .spot { fill: #98FB98; }
+  </style>
+  <!-- 알 본체 -->
+  <ellipse class="egg" cx="16" cy="18" rx="10" ry="12"/>
+  <!-- 그림자 -->
+  <path class="egg-shadow" d="M8 22 Q16 28 24 22 Q22 26 16 28 Q10 26 8 22"/>
+  <!-- 하이라이트 -->
+  <ellipse class="egg-highlight" cx="12" cy="12" rx="3" ry="4"/>
+  <!-- 점무늬 -->
+  <circle class="spot" cx="20" cy="14" r="2"/>
+  <circle class="spot" cx="18" cy="20" r="1.5"/>
+  <circle class="spot" cx="12" cy="22" r="1"/>
+</svg>

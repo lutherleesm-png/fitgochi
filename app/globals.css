@@ -1,0 +1,192 @@
+@import "tailwindcss";
+
+:root {
+  --background: #1a1a2e;
+  --foreground: #eee;
+  --primary: #00ff88;
+  --secondary: #ff6b6b;
+  --accent: #4ecdc4;
+  --surface: #16213e;
+  --border: #0f3460;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-pixel), monospace, system-ui;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+/* 픽셀 아트 스타일 버튼 */
+.pixel-btn {
+  background: linear-gradient(180deg, var(--primary) 0%, #00cc6a 100%);
+  border: 4px solid #006633;
+  border-radius: 0;
+  box-shadow:
+    4px 4px 0 #004422,
+    inset -2px -2px 0 #00cc6a,
+    inset 2px 2px 0 #66ffaa;
+  color: #003311;
+  font-family: var(--font-pixel), monospace, system-ui;
+  font-size: 12px;
+  padding: 12px 20px;
+  text-transform: uppercase;
+  transition: all 0.1s ease;
+  cursor: pointer;
+}
+
+.pixel-btn:hover {
+  transform: translate(2px, 2px);
+  box-shadow:
+    2px 2px 0 #004422,
+    inset -2px -2px 0 #00cc6a,
+    inset 2px 2px 0 #66ffaa;
+}
+
+.pixel-btn:active {
+  transform: translate(4px, 4px);
+  box-shadow:
+    0 0 0 #004422,
+    inset -2px -2px 0 #00cc6a,
+    inset 2px 2px 0 #66ffaa;
+}
+
+.pixel-btn-secondary {
+  background: linear-gradient(180deg, var(--accent) 0%, #3da39c 100%);
+  border-color: #2a7a74;
+  box-shadow:
+    4px 4px 0 #1f5c58,
+    inset -2px -2px 0 #3da39c,
+    inset 2px 2px 0 #7eeee6;
+  color: #1a4a47;
+}
+
+/* 캐릭터 애니메이션 */
+@keyframes breathe {
+  0%, 100% { transform: scale(1) translateY(0); }
+  50% { transform: scale(1.02) translateY(-2px); }
+}
+
+@keyframes jump {
+  0%, 100% { transform: translateY(0) scale(1); }
+  30% { transform: translateY(-30px) scale(1.1, 0.9); }
+  50% { transform: translateY(-40px) scale(1); }
+  70% { transform: translateY(-30px) scale(0.9, 1.1); }
+}
+
+@keyframes evolve-glow {
+  0%, 100% { filter: brightness(1) drop-shadow(0 0 10px var(--primary)); }
+  50% { filter: brightness(1.5) drop-shadow(0 0 30px var(--primary)); }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-5px) rotate(-5deg); }
+  75% { transform: translateX(5px) rotate(5deg); }
+}
+
+.character-breathe {
+  animation: breathe 3s ease-in-out infinite;
+}
+
+.character-jump {
+  animation: jump 0.6s ease-in-out;
+}
+
+.character-evolve {
+  animation: evolve-glow 0.5s ease-in-out infinite;
+}
+
+.character-shake {
+  animation: shake 0.3s ease-in-out infinite;
+}
+
+/* 레트로 박스 스타일 */
+.retro-box {
+  background: var(--surface);
+  border: 4px solid var(--border);
+  box-shadow:
+    8px 8px 0 rgba(0, 0, 0, 0.5),
+    inset 2px 2px 0 rgba(255, 255, 255, 0.1);
+}
+
+/* 잔디 캘린더 스타일 */
+.calendar-day {
+  width: 100%;
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 8px;
+  border: 2px solid var(--border);
+  transition: all 0.2s ease;
+}
+
+.calendar-day-done {
+  background: var(--primary);
+  color: #003311;
+  border-color: #00cc6a;
+  box-shadow: inset 0 0 10px rgba(0, 255, 136, 0.5);
+}
+
+.calendar-day-missed {
+  background: #333;
+  color: #666;
+  border-color: #444;
+}
+
+.calendar-day-empty {
+  background: transparent;
+  border-color: var(--border);
+  color: #555;
+}
+
+.calendar-day-today {
+  border-color: var(--secondary);
+  box-shadow: 0 0 10px var(--secondary);
+}
+
+/* 모달 스타일 */
+.modal-overlay {
+  background: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(4px);
+}
+
+/* 스크롤바 */
+::-webkit-scrollbar {
+  width: 12px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--surface);
+  border: 2px solid var(--border);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--primary);
+  border: 2px solid var(--border);
+}
+
+/* 네온 텍스트 */
+.neon-text {
+  text-shadow:
+    0 0 5px var(--primary),
+    0 0 10px var(--primary),
+    0 0 20px var(--primary);
+}
+
+/* 진화 알림 배지 */
+.evolution-badge {
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.1); opacity: 0.8; }
+}
